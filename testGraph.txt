@@ -1,0 +1,11 @@
+// this graph is just a circle to test some stuff
+// third column is a weight, if it is blank then the weight is assumed to be 0 - also keeps strict adherence to not mixing weighted edges with unweighted edges
+a,b,2
+b,c,2
+c,d,2
+d,e,2
+e,f,2
+f,g,2
+g,h,2
+h,i,2
+i,a,2

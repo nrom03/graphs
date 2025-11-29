@@ -1,0 +1,9 @@
+//valid easy test comment
+// valid easy test comment
+    // slightly more tricky yet valid test comment
+/     / invalid test comment
+USING_NODES:a,b,c,d,e,f,g,h,i
+GRAPH_TYPE:DIRECTED // or something else to specify undirected
+FORCE_STRUCTURE:
+NODE_FILE:~/CS260/graphs/testGraph.txt // This file will contain the nodes that will make up the graph
+

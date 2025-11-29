@@ -1,0 +1,4 @@
+USING_NODES:<nodeList>
+GRAPH_TYPE:<type>
+FORCE_STRUCTURE:<optionalStructureForce>
+<node,node>
