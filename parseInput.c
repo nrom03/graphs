@@ -27,10 +27,11 @@ int countNumVertices(inputs* inputStructure)
 	numVertices = 0;
 	for(char* iter = vertexLine; *iter != '\0'; iter++)
 	{
+		char currentCharacter = *iter;
 		// this is not a great way of enumerating the vertices but it works fairly well
-		if(*iter != ',' && *iter != ' ')
+		if(currentCharacter != ',' && currentCharacter != ' ')
 		{
-			vertexEnums[numVertices].vertexName = iter;
+			vertexEnums[numVertices].vertexName = currentCharacter;
 			vertexEnums[numVertices].value = numVertices;
 			++numVertices;
 		}

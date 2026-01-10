@@ -3,10 +3,6 @@
 #include <stdbool.h>
 #include <string.h>
 
-//#include "graphData.h"
-//#include "parseInput.h"
-//#include "stringHelpers.h"
-
 // detect blank lines
 bool isBlankLine(char* line)
 {
@@ -28,7 +24,8 @@ bool isBlankLine(char* line)
 bool isCommentedLine(char* line)
 {
 	char* pos = strchr(line, '/');
-	bool potentialComment = pos == NULL ? false : true;
+	bool potentialComment = pos == NULL ? false :
+			  	  	  	    (*(pos + 1) != ' ' ? false : true); // do not want to flag file paths as potential comments
 	bool hasComment = potentialComment && (*(pos + 1) == '/') ? true : false;
 	bool allLeadingWhiteSpace = true;
 	int charactersTraversed = 0;
@@ -61,8 +58,8 @@ bool isCommentedLine(char* line)
 	{
 		// did not have a valid comment and has the makings of a potential comment
 		// give a warning about invalid commenting of the line and that it will be ignored
-		fprintf(stderr, "WARNING: invalid comment detected as:\n%sIgnoring, and continuing.\n", line);
-		return(true);
+		fprintf(stderr, "WARNING: invalid comment detected as:\n%sAttempting to Process.\n", line);
+		return(false);
 	}
 	return(false);
 }
@@ -79,7 +76,7 @@ bool getTokenValue(char* line, const char* tokenToFind, char** value)
 
 	// advance line pointer until it is no longer pointing to whitespace or has reached null character or comment identifier
 	int stepsForward = 0;
-	while(line[0] == ' ' || line[0] == '\n' || line[0] == '/')
+	while(line[0] == ' ' || line[0] == '\n' || (line[0] == '/' && line[1] == '/'))
 	{
 		++stepsForward;
 		++line;

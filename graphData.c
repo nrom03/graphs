@@ -56,14 +56,17 @@ STATUS setGraphRepresentation(graph* this, char* token)
 
 STATUS processNodeLine(char* nodeLine, graph* g, bool usingWeights, vertexEnumeration* enumerationTable)
 {
-	char nodeFrom = '\0';
-	char nodeTo = '\0';
+	unsigned char nodeFrom = '\0';
+	unsigned char nodeTo = '\0';
+	unsigned char currentCharacter;
 	int weight = 0;
+	int charactersTraversed = 0;
 	bool weightSet = false;
 
 	for(char* iter = nodeLine; *iter != '\0' && *iter != '/'; iter++)
 	{
-		char currentCharacter = *iter;
+		currentCharacter = *iter;
+		charactersTraversed++;
 		if(currentCharacter != ',' && currentCharacter != ' ')
 		{
 			if(nodeFrom == '\0')
@@ -83,7 +86,7 @@ STATUS processNodeLine(char* nodeLine, graph* g, bool usingWeights, vertexEnumer
 				}
 
 				// iterator is sitting at the first numeric character, need to count the number of numbers...
-				char* numStart = nodeLine + iter;
+				char* numStart = nodeLine + charactersTraversed;
 				weight = getIntegerFromString(numStart);
 				weightSet = true;
 			}
@@ -179,8 +182,6 @@ STATUS setupAdjacencyMatrix(graph* g, char* nodeFile, vertexEnumeration* enumera
 		}
 	}
 
-	vertexEnumeration* vertexEnumerations = g->graphInputs->vertexEnumerations;
-
 	// Now need to process the edges the input file calls out
 	char* line = NULL;
 	FILE* fp = fopen(nodeFile, "r");
@@ -241,14 +242,15 @@ void determineDynamicGraphRepresentation(graph* g, char* nodeFile)
 	g->representationType = MATRIX;
 }
 
+// I forget why I did this
 void populateEnumerationTable(vertexEnumeration* enumerationTable, graph* g)
 {
 	vertexEnumeration* knownVertexEnumerations = g->graphInputs->vertexEnumerations;
 	for(int ii = 0; ii < g->numVertices; ii++)
 	{
 		vertexEnumeration currentEnumeration = knownVertexEnumerations[ii];
-		enumerationTable[currentEnumeration.vertexName].vertexName = currentEnumeration.vertexName;
-		enumerationTable[currentEnumeration.vertexName].value = currentEnumeration.value;
+		enumerationTable[(unsigned char)currentEnumeration.vertexName].vertexName = currentEnumeration.vertexName;
+		enumerationTable[(unsigned char)currentEnumeration.vertexName].value = currentEnumeration.value;
 	}
 }
 

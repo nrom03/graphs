@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "types.h"
 #include "parseInput.h"
 #include "graphData.h"
 
@@ -13,5 +14,5 @@ int main(int argc, char** argv)
 	STATUS ret = scanFile(graphFileName, p_graph);
 
 	free(p_graph);
-	return(0);
+	return((int)ret);
 }

@@ -3,36 +3,8 @@
 
 #include <stdbool.h>
 
+#include "types.h"
 #include "parseInput.h"
-
-typedef enum graphtype
-{
-	UNDIRECTED, // 0
-	DIRECTED 	// 1
-}GRAPH_TYPE;
-
-typedef enum representationType
-{
-	MATRIX, // 0
-	LIST, 	// 1
-	AUTO	// 2 -> will determine the representation based off of the sparsity of the graph
-}REPRESENTATION_TYPE;
-
-typedef union representation representation;
-typedef struct graph graph;
-typedef struct vertexEnumeration vertexEnumeration;
-
-struct vertexEnumeration
-{
-	char vertexName; // already made my comment on why this is lame but its fine for now
-	int value;
-};
-
-union representation
-{
-	int* adjacencyList;
-	int** adjacencyMatrix;
-};
 
 /* ------------------------
  * List representation:
@@ -75,23 +47,8 @@ union representation
  * |1 | 0 | 0 | 1 | d
  *
  * ------------------------ */
-struct graph
-{
-	GRAPH_TYPE type;
-	REPRESENTATION_TYPE representationType;
 
-	unsigned int numVertices;
-	unsigned int numEdges;
-
-	representation* graphRepresentation;
-
-	STATUS (*setGraphType)(graph* this, char* token);
-	STATUS (*setGraphRepresentation)(graph* this, char* defaultRepresentation);
-	STATUS (*setGraphEdges)(graph* this, char* token);
-
-	inputs* graphInputs; // keep around the fields used to populate the graph
-};
-
+graph* initializeGraph(void);
 STATUS setupAdjacencyList(graph* g, char* nodeFile, vertexEnumeration* enumerationTable);
 STATUS setupAdjacencyMatrix(graph* g, char* nodeFile, vertexEnumeration* enumerationTable);
 void determineDynamicGraphRepresentation(graph* g, char* nodeFile);
